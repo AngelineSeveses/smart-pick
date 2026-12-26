@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky 6</title>
+<meta name="description" content="Secure random lotto picks with honest statistics on past PCSO draws.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b3fd9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffd60a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="draw">
+  <div class="wrap">
+    <h1>Lucky 6</h1>
+    <form id="controls">
+      <fieldset class="games"><legend>Game</legend><div class="options" id="games"></div></fieldset>
+      <fieldset class="modes"><legend>Mode</legend>
+        <div class="options">
+          <label><input type="radio" name="mode" value="smart" checked><span>Smart Pick</span></label>
+          <label><input type="radio" name="mode" value="pure"><span>Pure Random</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="counts" data-smart><legend>Tickets</legend><div class="options" id="counts"></div></fieldset>
+      <p id="mode-note"></p>
+    </form>
+
+    <div id="tickets"></div>
+    <p class="sr" role="status" id="announce"></p>
+
+    <div class="actions">
+      <button type="button" class="primary" id="pick">Pick six numbers</button>
+      <button type="button" class="quiet" id="copy" hidden>Copy</button>
+    </div>
+    <p class="odds" id="jackpot"></p>
+
+    <div class="filter" data-smart>
+      <label class="switch"><input type="checkbox" role="switch" switch id="filter"><span>Skip common patterns</span></label>
+      <details>
+        <summary>What this skips, and what it can’t do</summary>
+        <p id="filter-count"></p>
+        <ul id="filter-rules"></ul>
+        <p><span id="filter-fair"></span> Your chance of winning does not change. The idea is that fewer people may choose the same numbers, so a jackpot may be split fewer ways. We have no data on what players choose, so that part is a guess.</p>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="yours" data-smart hidden>
+    <h2>Your numbers in past draws</h2>
+    <fieldset class="views" id="which"><legend class="sr">Ticket</legend><div class="options" id="shown"></div></fieldset>
+    <div class="yours">
+      <table id="yours-numbers"></table>
+      <table id="yours-shape"></table>
+    </div>
+    <p class="note">This describes the past. It does not make your numbers more or less likely to win.</p>
+  </section>
+
+  <section data-smart>
+    <h2>Past draws</h2>
+    <p id="coverage"></p>
+    <fieldset class="views"><legend class="sr">Statistic</legend><div class="options" id="views"></div></fieldset>
+    <div id="view"></div>
+  </section>
+
+  <section data-smart>
+    <h2>Do hot or overdue numbers win more?</h2>
+    <p id="replay"></p>
+    <table id="backtest"></table>
+    <p id="backtest-result"></p>
+    <h3>Are the numbers drawn evenly?</h3>
+    <p id="fairness"></p>
+  </section>
+
+  <section>
+    <h2>Your odds</h2>
+    <div id="set">
+      <h3 id="set-title"></h3>
+      <p id="set-note"></p>
+      <table id="set-odds"></table>
+      <p>Sharing no numbers means you win something slightly more often, but win on two tickets less often. The average number of winning tickets stays the same. Every extra ticket costs more, and most wins are the smallest prize, for 3 matches.</p>
+      <h3>Each ticket</h3>
+    </div>
+    <table id="odds"></table>
+    <p class="note">The same for every combination, in both modes.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p id="missing"></p>
+  <p>Past results from <a href="https://lottoresulta.com/">LottoResulta</a>, checked against the <a href="https://data.pssc.org.ph/?p=1987">LottoLens PH snapshot</a>. Both are independent records, so confirm any result with PCSO.</p>
+  <p>Lucky 6 is not affiliated with PCSO and does not sell tickets. For adults 18 and over. Only play what you can afford to lose.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
